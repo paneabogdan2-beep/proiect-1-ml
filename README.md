@@ -36,7 +36,6 @@ Proiect complet de Machine Learning (*end-to-end classification pipeline*) reali
 ├── notebook.ipynb   # Notebook-ul Google Colab cu întregul pipeline ML și rezultatele evaluării
 └── README.md        # Documentația proiectului
 
-```text
 E clasificare sau regresie? Ce greșeală a modelului ar costa mai mult în realitate?  
 
 Este o clasificare binară (prezicem o categorie discretă: clientul pleacă sau nu). Cel mai mult costă un False Negative (modelul prezice că clientul rămâne, dar el pleacă), deoarece compania pierde clientul definitiv, în timp ce un False Positive aduce doar un cost operațional minor (o promoție oferită unui client loial).
