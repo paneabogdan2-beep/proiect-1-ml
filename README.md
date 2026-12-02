@@ -12,28 +12,52 @@ Proiect complet de Machine Learning (*end-to-end classification pipeline*) reali
 * **Dezechilibru între clase:**
   * Clienți activi (`No`): **5.174** (**73.5%**)
   * Clienți pierduți (`Yes`): **1.869** (**26.5%**)
-* **Probleme de calitate a datelor identificate:** Coloana `TotalCharges` conține **11 valori lipsă / spații goale**, care necesită curățare și conversie numerică în etapa de preprocesare.
+* **Calitatea datelor:** Coloana `TotalCharges` conține **11 valori lipsă / spații goale**, care necesită curățare și conversie numerică înainte de antrenare.
 
 ## Metodologie și etapele fluxului ML
 
-1. **Explorarea și curățarea datelor (EDA):** Analiza dimensiunii setului de date, verificarea valorilor lipsă/ascunse (ex. `TotalCharges`) și examinarea distribuției dezechilibrate a variabilei țintă `Churn`.
-2. **Preprocesare și Feature Engineering:** Codificarea variabilelor categorice, gestionarea valorilor lipsă și scalarea caracteristicilor numerice pentru modelele sensibile la scară (în special Regresia Logistică).
-3. **Reechilibrarea claselor cu SMOTE:** Aplicarea tehnicii **SMOTE** (*Synthetic Minority Over-sampling Technique*) pentru a trata dezechilibrul dintre clase (`73.5%` vs. `26.5%`) și a îmbunătăți detecția clienților cu risc de plecare.
-4. **Antrenare și optimizare cu `GridSearchCV`:** Antrenarea și reglarea hiperparametrilor pentru:
-   * **Logistic Regression** (model liniar de referință)
-   * **Random Forest** (ansamblu bazat pe *Bagging*)
-   * **XGBoost** (ansamblu bazat pe *Gradient Boosting*)
-5. **Threshold Tuning & Evaluare:** Ajustarea pragului de decizie (*threshold tuning*) pe baza curbei **Precision-Recall** și evaluarea riguroasă orientată spre clasa minoritară folosind **F1-score**, **Precision**, **Recall** și **matrici de confuzie**.
+1. **Explorarea și curățarea datelor (EDA):** Analiza dimensiunii setului de date, tratarea valorilor lipsă/ascunse (ex. `TotalCharges`) și examinarea dezechilibrului variabilei țintă `Churn`.
+2. **Preprocesare și prevenirea *data leakage*:** Împărțirea setului în `train` și `test` înainte de scalare și reechilibrare, codificarea variabilelor și scalarea caracteristicilor numerice.
+3. **Reechilibrarea claselor cu SMOTE:** Aplicarea tehnicii **SMOTE** (*Synthetic Minority Over-sampling Technique*) pentru a compensa dezechilibrul dintre clase (`73.5%` vs. `26.5%`).
+4. **Antrenare și optimizare cu `GridSearchCV`:** Căutarea hiperparametrilor optimi și evaluarea pe clasa minoritară (`F1-score`, `Precision`, `Recall`, matrice de confuzie) pentru:
+   * **Logistic Regression**
+   * **Random Forest**
+   * **XGBoost**
+5. **Optimizarea pragului de decizie (*Threshold Tuning*):** Ajustarea pragului de clasificare pentru modelul câștigător pe baza curbei **Precision-Recall** în vederea maximizării `F1-score`.
+
+## Rezultate experimentale
+
+### Comparație modele (prag implicit `0.50`)
+
+| Model | Hiperparametri optimi | Prag decizie | F1-score |
+| :--- | :--- | :---: | :---: |
+| **Regresie Logistică (optimizată)** | `{'C': 0.01, 'solver': 'liblinear'}` | `0.50` | **0.5945** |
+| **Random Forest (optimizat)** | `{'max_depth': 10, 'min_samples_split': 5, 'n_estimators': 50}` | `0.50` | **0.5595** |
+| **XGBoost (optimizat)** | `{'learning_rate': 0.1, 'max_depth': 3, 'n_estimators': 100}` | `0.50` | **0.5549** |
+
+### Optimizarea pragului de decizie (Regresie Logistică)
+
+| Variantă | Prag decizie | F1-score |
+| :--- | :---: | :---: |
+| Prag implicit | `0.50` | `0.5945` |
+| **Prag optim** | **`0.30`** | **`0.6269`** |
+
+## Concluzii și recomandare
+
+* **Model câștigător:** **Regresia Logistică** optimizată (`C = 0.01`, `solver = 'liblinear'`) obține cel mai bun scor (**F1 = 0.5945** la pragul `0.50`), depășind **Random Forest** (**0.5595**) și **XGBoost** (**0.5549**). Regularizarea puternică (`C = 0.01`) ajută la generalizarea stabilă pe datele tabulare fără supra-ajustare pe zgomot.
+* **Impactul *threshold tuning*:** Coborârea pragului de la `0.50` la **`0.30`** crește scorul F1 al Regresiei Logistice de la **0.5945** la **0.6269**, permițând o identificare mai bună a clienților cu risc de plecare (unde un *False Negative* costă mai mult în realitate decât un *False Positive*).
+* **Comparație cu baseline și limitări:** Depășește net un model trivial pe clasa majoritară (`F1 = 0` pe clasa de *churn*). Ca limitare, evaluarea este realizată pe un singur split static *train/test* pe date istorice, fără validare temporală viitoare sau modelarea costului financiar exact al fiecărei erori.
 
 ## Cum rulezi notebook-ul
 
 1. Deschide fișierul `.ipynb` în **Google Colab** (sau Jupyter Notebook).
-2. Asigură-te că ai instalate bibliotecile necesare (`pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `imbalanced-learn`, `xgboost`).
-3. Rulează celulele în ordine, de sus în jos (`▶️`), pentru a parcurge explorarea datelor, preprocesarea cu SMOTE, optimizarea prin `GridSearchCV` și evaluarea finală a modelelor.
+2. Asigură-te că ai instalate pachetele necesare (`pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `imbalanced-learn`, `xgboost`).
+3. Rulează celulele în ordine, de sus în jos (`▶️`), pentru a reproduce preprocesarea, optimizarea cu `GridSearchCV`, evaluarea modelelor și ajustarea pragului de decizie.
 
 ## Structura repository-ului
+
 ```text
-├── notebook.ipynb   # Notebook-ul Google Colab cu întregul pipeline ML și rezultatele evaluării
+├── notebook.ipynb   # Notebook-ul Google Colab cu pipeline-ul ML și rezultatele evaluării
 └── README.md        # Documentația proiectului
 
 E clasificare sau regresie? Ce greșeală a modelului ar costa mai mult în realitate?  
