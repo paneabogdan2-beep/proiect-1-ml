@@ -1,4 +1,41 @@
-# proiect-1-ml
+# 📊 Telco Customer Churn: Compararea Performanței între Regresia Logistică, Random Forest și XGBoost
+
+Proiect complet de Machine Learning (*end-to-end classification pipeline*) realizat în **Google Colab** (Python 3), având ca scop predicția migrării clienților (*customer churn*) și compararea performanței a trei algoritmi de clasificare binară: **Regresia Logistică**, **Random Forest** (Bagging) și **XGBoost** (Boosting).
+
+## 👤 Autor
+* **Bogdan Panea**
+
+## Despre setul de date (Telco Customer Churn)
+
+* **Dimensiune:** `7.043` înregistrări (clienți) și `22` coloane (variabile demografice, servicii contractate, detalii de facturare și variabila țintă).
+* **Variabila țintă (`Churn` / `Churn_binar`):** Indică dacă un client a renunțat la servicii (`Yes` / `1`) sau a rămas activ (`No` / `0`).
+* **Dezechilibru între clase:**
+  * Clienți activi (`No`): **5.174** (**73.5%**)
+  * Clienți pierduți (`Yes`): **1.869** (**26.5%**)
+* **Probleme de calitate a datelor identificate:** Coloana `TotalCharges` conține **11 valori lipsă / spații goale**, care necesită curățare și conversie numerică în etapa de preprocesare.
+
+## Metodologie și etapele fluxului ML
+
+1. **Explorarea și curățarea datelor (EDA):** Analiza dimensiunii setului de date, verificarea valorilor lipsă/ascunse (ex. `TotalCharges`) și examinarea distribuției dezechilibrate a variabilei țintă `Churn`.
+2. **Preprocesare și Feature Engineering:** Codificarea variabilelor categorice, gestionarea valorilor lipsă și scalarea caracteristicilor numerice pentru modelele sensibile la scară (în special Regresia Logistică).
+3. **Reechilibrarea claselor cu SMOTE:** Aplicarea tehnicii **SMOTE** (*Synthetic Minority Over-sampling Technique*) pentru a trata dezechilibrul dintre clase (`73.5%` vs. `26.5%`) și a îmbunătăți detecția clienților cu risc de plecare.
+4. **Antrenare și optimizare cu `GridSearchCV`:** Antrenarea și reglarea hiperparametrilor pentru:
+   * **Logistic Regression** (model liniar de referință)
+   * **Random Forest** (ansamblu bazat pe *Bagging*)
+   * **XGBoost** (ansamblu bazat pe *Gradient Boosting*)
+5. **Threshold Tuning & Evaluare:** Ajustarea pragului de decizie (*threshold tuning*) pe baza curbei **Precision-Recall** și evaluarea riguroasă orientată spre clasa minoritară folosind **F1-score**, **Precision**, **Recall** și **matrici de confuzie**.
+
+## Cum rulezi notebook-ul
+
+1. Deschide fișierul `.ipynb` în **Google Colab** (sau Jupyter Notebook).
+2. Asigură-te că ai instalate bibliotecile necesare (`pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `imbalanced-learn`, `xgboost`).
+3. Rulează celulele în ordine, de sus în jos (`▶️`), pentru a parcurge explorarea datelor, preprocesarea cu SMOTE, optimizarea prin `GridSearchCV` și evaluarea finală a modelelor.
+
+## Structura repository-ului
+
+```text
+├── notebook.ipynb   # Notebook-ul Google Colab cu întregul pipeline ML și rezultatele evaluării
+└── README.md        # Documentația proiectului
 
 E clasificare sau regresie? Ce greșeală a modelului ar costa mai mult în realitate?  
 
