@@ -33,7 +33,6 @@ Proiect complet de Machine Learning (*end-to-end classification pipeline*) reali
 
 ## Structura repository-ului
 
-```text
 ├── notebook.ipynb   # Notebook-ul Google Colab cu întregul pipeline ML și rezultatele evaluării
 └── README.md        # Documentația proiectului
 
