@@ -32,9 +32,10 @@ Proiect complet de Machine Learning (*end-to-end classification pipeline*) reali
 3. Rulează celulele în ordine, de sus în jos (`▶️`), pentru a parcurge explorarea datelor, preprocesarea cu SMOTE, optimizarea prin `GridSearchCV` și evaluarea finală a modelelor.
 
 ## Structura repository-ului
-
+```text
 ├── notebook.ipynb   # Notebook-ul Google Colab cu întregul pipeline ML și rezultatele evaluării
 └── README.md        # Documentația proiectului
+
 
 E clasificare sau regresie? Ce greșeală a modelului ar costa mai mult în realitate?  
 
